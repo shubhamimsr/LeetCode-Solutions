@@ -9,11 +9,12 @@ class Solution {
         }
         // System.out.println(map);
 
-        
+
         for(int i=0; i<=(m-n); i++){    //sliding over s with length equals to n
             boolean isFound = true;
 
             for(int j=0; j<n; j++){     
+                //check with every char from s[i] is equal to sub[j], if equal->inc. j or check in set if corresponding val is present for sub[j], else mark it as false/break (inner)loop 
                 char ch1 = s.charAt(i+j);
                 char ch2 = sub.charAt(j);
 
