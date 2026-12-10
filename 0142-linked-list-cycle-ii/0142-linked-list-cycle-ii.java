@@ -14,29 +14,24 @@ public class Solution {
         ListNode slow = head;
         ListNode fast = head;
 
-        while (fast != null && fast.next != null) {
+        while(fast != null && fast.next != null){            //only detects the cycle
             slow = slow.next;
             fast = fast.next.next;
 
-            if (slow == fast) {
-                ListNode entry = head;
-                while (entry != slow) {
-                    entry = entry.next;
-                    slow = slow.next;
-                }
-                return entry;
-            }
+            if(slow == fast)
+                break;
         }
-        return null;
+        // System.out.println(slow.val+" "+fast.val);
+
+        if(fast == null || fast.next == null)
+            return null;
+
+        slow = head;
+        while(slow != fast){
+            slow = slow.next;
+            fast = fast.next;
+        }
+
+        return slow;
     }
 }
-// slow-fast
-// 3-3
-// 2-0
-// 0-2
-// -4--4
-// entry = 3
-// entry == -4 goes inside while
-// now -> entry=2 & slow=2
-// entry == slow false
-// returns entry
