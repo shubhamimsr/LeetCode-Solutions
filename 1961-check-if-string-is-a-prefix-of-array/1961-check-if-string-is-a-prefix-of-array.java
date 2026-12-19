@@ -5,7 +5,7 @@ class Solution {
             sb.append(word);
             
             if(s.equals(sb.toString())){
-                return s.equals(sb.toString()) ? true : false;
+                return sb.length() <= s.length() && s.equals(sb.toString());
             }
         }
         return false;
